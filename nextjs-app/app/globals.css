@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text;
+    @apply transition-colors duration-300;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-white/80 dark:bg-dark-surface/80;
+    @apply backdrop-blur-lg backdrop-saturate-150;
+    @apply border border-light-border/50 dark:border-dark-border/50;
+    @apply shadow-glass-light dark:shadow-glass-dark;
+    @apply rounded-2xl;
+  }
+
+  /* Glassmorphism Button */
+  .glass-button {
+    @apply bg-light-primary/20 dark:bg-dark-primary/20;
+    @apply backdrop-blur-md;
+    @apply border border-light-primary/30 dark:border-dark-primary/30;
+    @apply hover:bg-light-primary/30 dark:hover:bg-dark-primary/30;
+    @apply active:scale-95;
+    @apply transition-all duration-200;
+    @apply rounded-xl px-6 py-3;
+    @apply font-medium;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply bg-gradient-light dark:bg-gradient-dark;
+    @apply text-white font-semibold;
+    @apply rounded-xl px-6 py-3;
+    @apply shadow-lg hover:shadow-xl;
+    @apply active:scale-95;
+    @apply transition-all duration-200;
+  }
+
+  /* Input Field */
+  .input-field {
+    @apply glass-card px-4 py-3;
+    @apply focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent;
+    @apply transition-all duration-200;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+    @apply bg-light-primary/20 dark:bg-dark-primary/20;
+    @apply border border-light-primary/30 dark:border-dark-primary/30;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden;
+    @apply bg-light-border/30 dark:bg-dark-border/30;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-light dark:bg-gradient-dark;
+    @apply transition-all duration-500 ease-out;
+  }
+
+  /* Heatmap Cell */
+  .heatmap-cell {
+    @apply w-3 h-3 rounded-sm;
+    @apply transition-all duration-200;
+    @apply hover:scale-110;
+  }
+
+  /* Mobile Bottom Nav */
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 z-50;
+    @apply glass-card border-t;
+    @apply safe-bottom;
+  }
+
+  /* Desktop Sidebar */
+  .sidebar {
+    @apply fixed left-0 top-0 bottom-0 z-40;
+    @apply glass-card border-r;
+    @apply w-64;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-light-primary/30 dark:bg-dark-primary/30 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-light-primary/50 dark:bg-dark-primary/50;
+  }
+}
